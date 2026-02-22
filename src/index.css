@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 29% 10%;
+    --card: 0 0% 99%;
+    --card-foreground: 224 29% 10%;
+    --primary: 184 77% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 186 58% 44%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 184 57% 64%;
+    --accent-foreground: 190 48% 16%;
+    --muted: 220 22% 96%;
+    --muted-foreground: 218 10% 42%;
+    --border: 220 16% 88%;
+    --input: 220 14% 86%;
+    --ring: 186 58% 44%;
+    --radius: 1.15rem;
+    --neon: 81 88% 62%;
+    --green: 87 81% 57%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-image: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@keyframes floatVectorOne {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) translateX(4px) rotate(5deg);
+  }
+}
+
+@keyframes floatVectorTwo {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(8px) translateX(-5px);
+  }
+}
+
+@keyframes floatVectorThree {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+.float-vector-one {
+  animation: floatVectorOne 8.5s ease-in-out infinite;
+}
+
+.float-vector-two {
+  animation: floatVectorTwo 7.2s ease-in-out infinite;
+}
+
+.float-vector-three {
+  animation: floatVectorThree 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
